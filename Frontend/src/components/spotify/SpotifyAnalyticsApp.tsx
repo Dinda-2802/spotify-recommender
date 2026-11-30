@@ -33,8 +33,10 @@ import {
 } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { getDemoSession, logoutDemo, type DemoUser } from '@/lib/demo-auth'
-import { recordDemoActivity, recordDemoSearch, recordDemoRecommendation } from '@/lib/demo-history'
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth'
+import { auth } from '@/firebase'
+import { logoutDemo } from '@/lib/demo-auth'
+import { recordDemoSearch, recordDemoRecommendation } from '@/lib/demo-history'
 import {
   useCallback,
   useEffect,
@@ -1685,25 +1687,27 @@ function Sidebar({
 export default function SpotifyAnalyticsApp({
   initialOverview,
 }: {
-  initialOverview: OverviewData
-}) {
+  initialOverview?: OverviewData
+} = {}) {
   const router = useRouter()
   const [activePage, setActivePage] = useState<PageKey>('dashboard')
-  const [currentUser, setCurrentUser] = useState<DemoUser | null>(null)
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [overview, setOverview] = useState<OverviewData | null>(initialOverview)
+  const [overview, setOverview] = useState<OverviewData | null>(initialOverview ?? null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const contentRef = useRef<HTMLDivElement>(null)
 
-  const logout = () => {
-    recordDemoActivity('logout', 'Keluar akun', 'Pengguna keluar dari akun pratinjau.')
-    logoutDemo()
-    router.replace('/login')
+  const logout = async () => {
+    try {
+      await signOut(auth)
+      logoutDemo()
+      router.replace('/login')
+    } catch (cause) {
+      window.alert(cause instanceof Error ? cause.message : 'Logout gagal. Coba lagi.')
+    }
   }
-  useEffect(() => {
-    setCurrentUser(getDemoSession())
-  }, [activePage])
+  useEffect(() => onAuthStateChanged(auth, setCurrentUser), [])
 
   const loadOverview = useCallback(async () => {
     setLoading(true)
@@ -1797,7 +1801,7 @@ export default function SpotifyAnalyticsApp({
               </button>
               <div className="hidden items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-600 sm:flex">
                 <Database size={14} />
-                {overview?.source === 'dataset' ? 'Live dataset' : 'Demo preview'}
+                {!overview ? 'Memuat dataset...' : overview.source === 'dataset' ? 'Live dataset' : 'Demo preview'}
               </div>
               <button
                 aria-label="Muat ulang data"
@@ -1814,7 +1818,7 @@ export default function SpotifyAnalyticsApp({
           className="mx-auto min-h-[calc(100dvh-4rem)] max-w-[1680px] px-4 py-6 sm:px-6 sm:py-8 xl:px-8"
           ref={contentRef}
         >
-          {loading && !overview ? (
+          {!overview && !error ? (
             <LoadingState />
           ) : error && !overview ? (
             <ErrorState message={error} retry={loadOverview} />

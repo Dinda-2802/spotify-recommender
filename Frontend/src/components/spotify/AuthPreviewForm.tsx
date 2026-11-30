@@ -58,7 +58,7 @@ export default function AuthPreviewForm({ mode }: { mode: AuthMode }) {
       return
     }
 
-    if (values.password.length < 8) {
+    if (registering && values.password.length < 8) {
       setError('Password minimal 8 karakter.')
       return
     }
@@ -98,13 +98,6 @@ export default function AuthPreviewForm({ mode }: { mode: AuthMode }) {
         )
       }
 
-      setValues({
-        displayName: '',
-        email: '',
-        password: '',
-        confirmation: '',
-      })
-
       router.replace('/dashboard')
     } catch (cause: unknown) {
       const code = (cause as { code?: string })?.code
@@ -124,7 +117,6 @@ export default function AuthPreviewForm({ mode }: { mode: AuthMode }) {
         messages[code || ''] ||
         (cause instanceof Error ? cause.message : 'Terjadi kesalahan.')
       )
-    } finally {
       setSubmitting(false)
     }
   }
@@ -224,7 +216,7 @@ export default function AuthPreviewForm({ mode }: { mode: AuthMode }) {
               <label htmlFor="password" className="block text-xs font-semibold text-zinc-700">Password</label>
               <div className="relative">
                 <LockKeyhole size={16} className="pointer-events-none absolute left-3 top-[21px] text-zinc-400" />
-                <input id="password" type={visible ? 'text' : 'password'} required minLength={8}
+                <input id="password" type={visible ? 'text' : 'password'} required minLength={registering ? 8 : undefined}
                   autoComplete={registering ? 'new-password' : 'current-password'} placeholder="Minimal 8 karakter"
                   className={`${inputClass} pl-10 pr-12`} value={values.password} onChange={e => update('password', e.target.value)} />
                 <button type="button" aria-label="Tampilkan atau sembunyikan password"
