@@ -1342,9 +1342,9 @@ function EvaluationPage({
     setRefreshing(true)
     setError('')
     try {
-      const [evaluationResponse, overviewResponse] = await Promise.all([
-        fetch('/api/spotify/evaluation?refresh=1'),
-        fetch('/api/spotify/overview?refresh=1'),
+     const [evaluationResponse, overviewResponse] = await Promise.all([
+        fetch('/api/spotify/evaluation'),
+        fetch('/api/spotify/overview'),
       ])
       const evaluationBody = await evaluationResponse.json()
       const overviewBody = await overviewResponse.json()
