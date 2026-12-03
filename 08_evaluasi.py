@@ -1,4 +1,4 @@
-
+import psycopg2
 import os
 import sys
 import time
@@ -93,7 +93,74 @@ def gaya_sumbu(ax, judul):
     ax.xaxis.label.set_color(TEKS_2)
     ax.yaxis.label.set_color(TEKS_2)
  
- 
+
+def simpan_evaluasi_postgres(tabel):
+    """Simpan hasil evaluasi pemilihan k ke PostgreSQL."""
+
+    conn = psycopg2.connect(
+        host="localhost",
+        port=5432,
+        dbname="spotify_recommender",
+        user="postgres",
+        password=os.environ["PGPASSWORD"]
+    )
+
+    try:
+        with conn.cursor() as cur:
+
+            # Hapus hasil evaluasi k_selection sebelumnya
+            cur.execute("""
+                DELETE FROM public.model_evaluations
+                WHERE evaluation_type = 'k_selection'
+            """)
+
+            # Ambil ID berikutnya
+            cur.execute("""
+                SELECT COALESCE(MAX(id), 0) + 1
+                FROM public.model_evaluations
+            """)
+            next_id = cur.fetchone()[0]
+
+            # Siapkan data untuk dimasukkan
+            data = []
+
+            for _, row in tabel.iterrows():
+                data.append((
+                    next_id,
+                    "KMeans",
+                    int(row["k"]),
+                    float(row["silhouette"]),
+                    float(row["davies_bouldin"])
+                    if pd.notna(row["davies_bouldin"])
+                    else None,
+                    "k_selection"
+                ))
+                next_id += 1
+
+            cur.executemany("""
+                INSERT INTO public.model_evaluations
+                (
+                    id,
+                    model_name,
+                    k_value,
+                    silhouette_score,
+                    davies_bouldin_score,
+                    evaluation_type
+                )
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """, data)
+
+        conn.commit()
+        print(f"Berhasil menyimpan {len(data)} hasil evaluasi ke PostgreSQL.")
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
+
+
 # ==================================================
 # 3. BAGIAN A - MEMILIH k DENGAN SPARK
 # ==================================================
@@ -208,6 +275,8 @@ def evaluasi_k():
             columns=["k", "silhouette", "davies_bouldin", "wssse", "waktu_latih_detik"],
         )
         tabel.to_csv(os.path.join(OUT_DIR, "k_selection.csv"), index=False)
+        # Simpan hasil evaluasi ke PostgreSQL
+        simpan_evaluasi_postgres(tabel)
         print("\nTersimpan:", os.path.join(OUT_DIR, "k_selection.csv"))
  
         k_sil = int(tabel.loc[tabel.silhouette.idxmax(), "k"])

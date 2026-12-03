@@ -1553,43 +1553,554 @@ function EvaluationPage({
   )
 }
 
+
 function AboutPage() {
   const developers = [
-    { name: 'Dinda Dwi Febiani', initials: 'DDF' },
-    { name: 'Dewi Berliana', initials: 'DB' },
-    { name: 'Desta Berlianda Faathir', initials: 'DBF' },
+    {
+      name: 'Dinda Dwi Febiani',
+      initials: 'DDF',
+      nim: '25051204282',
+      color: 'from-[#5278E8] to-[#344FA1]',
+    },
+    {
+      name: 'Dewi Berliana',
+      initials: 'DB',
+      nim: '25051204284',
+      color: 'from-[#A78BFA] to-[#6848B8]',
+    },
+    {
+      name: 'Desta Berlianda Faathir',
+      initials: 'DBF',
+      nim: '25051204350',
+      color: 'from-[#75C9E7] to-[#5278E8]',
+    },
+  ]
+
+  const features = [
+    {
+      icon: Layers3,
+      title: 'K-Means Clustering',
+      description:
+        'Mengelompokkan lagu berdasarkan kesamaan sembilan fitur audio menggunakan algoritma K-Means.',
+      color: 'bg-[#E8F0FF] text-[#5278E8]',
+    },
+    {
+      icon: AudioLines,
+      title: 'Cosine Similarity',
+      description:
+        'Mengukur tingkat kemiripan antarlagu untuk menghasilkan rekomendasi berdasarkan karakteristik audio.',
+      color: 'bg-[#F0EAFF] text-[#7C3AED]',
+    },
+    {
+      icon: Database,
+      title: 'Big Data Processing',
+      description:
+        'Memanfaatkan Apache Spark untuk mengolah dataset musik berskala besar secara efisien.',
+      color: 'bg-cyan-50 text-cyan-600',
+    },
+    {
+      icon: BarChart3,
+      title: 'Music Analytics',
+      description:
+        'Menyajikan visualisasi distribusi lagu, karakteristik cluster, profil audio, dan evaluasi model.',
+      color: 'bg-indigo-50 text-indigo-600',
+    },
+    {
+      icon: Smile,
+      title: 'Music Mood Explorer',
+      description:
+        'Membantu pengguna mengeksplorasi musik berdasarkan suasana Happy, Calm, Energetic, dan Sad.',
+      color: 'bg-amber-50 text-amber-600',
+    },
+    {
+      icon: Users,
+      title: 'Personal Workspace',
+      description:
+        'Menyediakan profil pengguna, riwayat pencarian, rekomendasi, dan aktivitas pengguna.',
+      color: 'bg-emerald-50 text-emerald-600',
+    },
+  ]
+
+  const technologies = [
+    {
+      name: 'Apache Spark',
+      category: 'Big Data Processing',
+      icon: Zap,
+    },
+    {
+      name: 'Python',
+      category: 'Data Science',
+      icon: Activity,
+    },
+    {
+      name: 'PostgreSQL',
+      category: 'SQL Database',
+      icon: Database,
+    },
+    {
+      name: 'Firebase',
+      category: 'Authentication & NoSQL',
+      icon: Database,
+    },
+    {
+      name: 'Next.js',
+      category: 'Frontend Framework',
+      icon: Layers3,
+    },
+    {
+      name: 'TypeScript',
+      category: 'Programming Language',
+      icon: FileSearch,
+    },
+    {
+      name: 'Tailwind CSS',
+      category: 'User Interface',
+      icon: Sparkles,
+    },
+    {
+      name: 'Spark MLlib',
+      category: 'Machine Learning',
+      icon: Gauge,
+    },
+  ]
+
+  const workflow = [
+    {
+      title: 'Data Collection',
+      description: 'Pengumpulan dataset lagu Spotify.',
+      icon: Database,
+    },
+    {
+      title: 'Data Preprocessing',
+      description: 'Pembersihan dan standardisasi fitur audio.',
+      icon: SlidersHorizontal,
+    },
+    {
+      title: 'K-Means Clustering',
+      description: 'Pengelompokan lagu berdasarkan fitur audio.',
+      icon: Layers3,
+    },
+    {
+      title: 'Recommendation',
+      description: 'Pencarian lagu serupa dengan cosine similarity.',
+      icon: Music2,
+    },
+    {
+      title: 'Model Evaluation',
+      description: 'Pengujian kualitas dan performa sistem.',
+      icon: Gauge,
+    },
   ]
 
   return (
-    <div className="grid gap-6">
-      <Card className="p-5 sm:p-6">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-          Tentang Ritmelika
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600">
-          {PAGE_META.about.description}
+    <div className="space-y-7">
+
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#202A44] via-[#344FA1] to-[#6848B8] p-7 text-white shadow-xl sm:p-10">
+
+        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-purple-400/20 blur-3xl" />
+
+        <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
+
+        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
+
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-blue-100">
+              <Sparkles size={14} />
+              Big Data & Machine Learning Project
+            </div>
+
+            <div className="mt-6 flex items-center gap-4">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 shadow-lg backdrop-blur-md">
+                <AudioLines size={34} />
+              </div>
+
+              <div>
+                <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+                  Ritmelika
+                </h1>
+                <p className="mt-1 text-sm text-blue-200">
+                  Intelligent Music Recommender
+                </p>
+              </div>
+            </div>
+
+            <h2 className="mt-6 text-xl font-semibold sm:text-2xl">
+              Discover Music Through Data.
+            </h2>
+
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100">
+              Ritmelika merupakan sistem rekomendasi musik berbasis
+              Big Data dan Machine Learning yang menghubungkan
+              karakteristik audio, kecerdasan data, dan teknologi
+              untuk membantu pengguna menemukan lagu yang sesuai
+              dengan preferensi musik mereka.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {[
+                'Content-Based Filtering',
+                'K-Means',
+                'Cosine Similarity',
+                'Big Data',
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* AUDIO VISUALIZATION */}
+          <div
+            aria-hidden="true"
+            className="hidden h-52 items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm lg:flex"
+          >
+            {Array.from({ length: 24 }, (_, index) => (
+              <div
+                key={index}
+                className="w-2 rounded-full bg-gradient-to-t from-[#75C9E7] to-[#C4B5FD]"
+                style={{
+                  height: `${25 + Math.abs(Math.sin(index * 1.7)) * 120}px`,
+                  opacity: 0.5 + (index % 5) * 0.1,
+                }}
+              />
+            ))}
+          </div>
+
+        </div>
+
+        {/* PROJECT STATISTICS */}
+        <div className="relative z-10 mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            {
+              icon: Music2,
+              value: '1.201.248',
+              label: 'Dataset Lagu Valid',
+            },
+            {
+              icon: Layers3,
+              value: '8',
+              label: 'Cluster K-Means',
+            },
+            {
+              icon: AudioLines,
+              value: '9',
+              label: 'Fitur Audio',
+            },
+            {
+              icon: Users,
+              value: '3',
+              label: 'Tim Pengembang',
+            },
+          ].map(({ icon: Icon, value, label }) => (
+            <div
+              key={label}
+              className="rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
+            >
+              <Icon className="text-blue-200" size={19} />
+
+              <p className="mt-3 text-2xl font-bold">
+                {value}
+              </p>
+
+              <p className="mt-1 text-xs text-blue-200">
+                {label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ABOUT & PROJECT GOALS */}
+      <div className="grid gap-5 lg:grid-cols-2">
+
+        <Card className="p-6">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#5278E8]">
+            <Music2 size={23} />
+          </div>
+
+          <h2 className="mt-4 text-lg font-bold text-zinc-900">
+            Apa itu Ritmelika?
+          </h2>
+
+          <p className="mt-3 text-sm leading-7 text-zinc-600">
+            Ritmelika adalah platform rekomendasi musik berbasis
+            konten yang menggunakan karakteristik audio untuk
+            menemukan lagu-lagu dengan tingkat kemiripan tinggi.
+            Sistem ini mengimplementasikan K-Means Clustering
+            dan Cosine Similarity dalam pengolahan dataset musik
+            berskala besar.
+          </p>
+
+          <p className="mt-3 text-sm leading-7 text-zinc-600">
+            Selain rekomendasi musik, Ritmelika menyediakan
+            visualisasi data, analisis cluster, eksplorasi mood,
+            serta evaluasi performa algoritma dalam satu
+            workspace interaktif.
+          </p>
+        </Card>
+
+        <Card className="p-6">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0EAFF] text-[#7C3AED]">
+            <Gauge size={23} />
+          </div>
+
+          <h2 className="mt-4 text-lg font-bold text-zinc-900">
+            Tujuan Pengembangan
+          </h2>
+
+          <div className="mt-4 space-y-4">
+            {[
+              'Menerapkan konsep Big Data dalam pengolahan dataset musik.',
+              'Mengimplementasikan algoritma Machine Learning untuk clustering.',
+              'Menghasilkan rekomendasi berdasarkan kemiripan fitur audio.',
+              'Membandingkan efisiensi pencarian seluruh katalog dan satu cluster.',
+              'Menyediakan pengalaman eksplorasi musik yang informatif dan interaktif.',
+            ].map((goal) => (
+              <div key={goal} className="flex items-start gap-3">
+                <CheckCircle2
+                  className="mt-0.5 shrink-0 text-[#5278E8]"
+                  size={17}
+                />
+                <p className="text-sm leading-6 text-zinc-600">
+                  {goal}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+      </div>
+
+      {/* MAIN FEATURES */}
+      <section>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5278E8]">
+          Platform Capabilities
         </p>
+
+        <h2 className="mt-2 text-xl font-bold text-zinc-900">
+          Fitur Utama Ritmelika
+        </h2>
+
+        <p className="mt-1 text-sm text-zinc-500">
+          Teknologi dan fitur yang mendukung pengalaman eksplorasi musik.
+        </p>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {features.map(({ icon: Icon, title, description, color }) => (
+            <Card
+              key={title}
+              className="group p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#BFCFFF] hover:shadow-lg"
+            >
+              <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${color}`}>
+                <Icon size={23} />
+              </div>
+
+              <h3 className="mt-4 text-sm font-bold text-zinc-900">
+                {title}
+              </h3>
+
+              <p className="mt-2 text-xs leading-6 text-zinc-500">
+                {description}
+              </p>
+
+              <div className="mt-4 h-1 w-10 rounded-full bg-[#5278E8] transition-all duration-300 group-hover:w-20" />
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* SYSTEM WORKFLOW */}
+      <Card>
+        <CardHeader
+          title="Bagaimana Ritmelika Bekerja?"
+          description="Alur pengolahan data hingga menghasilkan rekomendasi musik."
+        />
+
+        <div className="grid gap-4 p-6 sm:grid-cols-2 xl:grid-cols-5">
+          {workflow.map(({ icon: Icon, title, description }, index) => (
+            <div
+              key={title}
+              className="relative rounded-xl border border-zinc-100 bg-[#F6F7FC] p-4"
+            >
+              <span className="absolute right-3 top-3 text-xl font-extrabold text-[#D6DFF7]">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F0FF] text-[#5278E8]">
+                <Icon size={19} />
+              </div>
+
+              <h3 className="mt-4 text-sm font-bold text-zinc-900">
+                {title}
+              </h3>
+
+              <p className="mt-2 text-xs leading-5 text-zinc-500">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
       </Card>
 
-      <Card>
-        <CardHeader title="Tim Pengembang" />
-        <ul className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
-          {developers.map(({ name, initials }) => (
-            <li
-              className="flex items-center gap-3 rounded-lg border border-zinc-200 p-4"
-              key={name}
+      {/* DEVELOPER TEAM */}
+      <section>
+
+        <div className="text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#5278E8]">
+            <Users size={23} />
+          </div>
+
+          <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5278E8]">
+            Meet Our Team
+          </p>
+
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900">
+            Tim Pengembang
+          </h2>
+
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-zinc-500">
+            Kolaborasi mahasiswa dalam mengembangkan sistem
+            rekomendasi musik berbasis Big Data dan Machine Learning.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {developers.map((developer, index) => (
+            <Card
+              key={developer.name}
+              className="group overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F0FF] text-xs font-bold text-[#344FA1]"
-              >
-                {initials}
-              </span>
-              <span className="text-sm font-semibold text-zinc-900">{name}</span>
-            </li>
+              {/* PROFILE CARD BANNER */}
+              <div className={`relative h-28 overflow-hidden bg-gradient-to-br ${developer.color}`}>
+
+                <div className="absolute -right-8 -top-12 h-36 w-36 rounded-full border-[20px] border-white/10" />
+
+                <div className="absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-white/10" />
+
+                <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-[10px] font-bold text-white">
+                  TEAM 0{index + 1}
+                </span>
+              </div>
+
+              <div className="relative px-5 pb-6 text-center">
+
+                {/* AVATAR */}
+                <div className={`relative mx-auto -mt-11 flex h-24 w-24 items-center justify-center rounded-full border-[5px] border-white bg-gradient-to-br ${developer.color} text-2xl font-extrabold text-white shadow-lg`}>
+                  {developer.initials}
+                </div>
+
+                {/* NAME */}
+                <h3 className="mt-4 text-base font-extrabold text-zinc-900">
+                  {developer.name}
+                </h3>
+
+                {/* NIM */}
+                <p className="mt-2 text-sm font-semibold tracking-wide text-zinc-500">
+                  NIM: {developer.nim}
+                </p>
+
+                <div className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-[#E8F0FF] px-4 py-2 text-xs font-bold text-[#344FA1]">
+                  <UserRound size={14} />
+                  Developer
+                </div>
+
+                <div className="mt-5 border-t border-zinc-100 pt-4">
+                  <p className="text-xs font-semibold text-zinc-700">
+                    Universitas Negeri Surabaya
+                  </p>
+                  <p className="mt-1 text-[11px] text-zinc-400">
+                    Big Data Project · 2026
+                  </p>
+                </div>
+
+              </div>
+            </Card>
           ))}
-        </ul>
+        </div>
+      </section>
+
+      {/* TECHNOLOGY STACK */}
+      <Card>
+        <CardHeader
+          title="Technology Stack"
+          description="Teknologi yang digunakan dalam pengembangan Ritmelika."
+        />
+
+        <div className="grid gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">
+          {technologies.map(({ name, category, icon: Icon }) => (
+            <div
+              key={name}
+              className="flex items-center gap-3 rounded-xl border border-zinc-200 p-4 transition-all duration-200 hover:border-[#BFCFFF] hover:bg-[#F6F7FC]"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F0FF] text-[#5278E8]">
+                <Icon size={19} />
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-zinc-900">
+                  {name}
+                </p>
+                <p className="mt-1 text-[11px] text-zinc-500">
+                  {category}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </Card>
+
+      {/* ACADEMIC PROJECT */}
+      <section className="rounded-2xl border border-[#D8E2FF] bg-gradient-to-r from-[#E8F0FF] to-[#F0EAFF] p-6 sm:p-8">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white text-[#5278E8] shadow-sm">
+            <Database size={26} />
+          </div>
+
+          <div>
+            <h2 className="text-lg font-bold text-[#202A44]">
+              Academic & Research Project
+            </h2>
+
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600">
+              Ritmelika dikembangkan sebagai proyek akademik
+              mata kuliah Big Data yang mengintegrasikan
+              pengolahan data berskala besar, Machine Learning,
+              basis data SQL dan NoSQL, serta pengembangan
+              aplikasi web interaktif.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="rounded-2xl bg-[#202A44] px-6 py-8 text-center text-white">
+
+        <div className="flex items-center justify-center gap-2">
+          <AudioLines className="text-[#A78BFA]" size={24} />
+          <h2 className="text-xl font-extrabold">Ritmelika</h2>
+        </div>
+
+        <p className="mt-2 text-sm text-blue-200">
+          Where Music Meets Intelligence.
+        </p>
+
+        <div className="mx-auto my-5 h-px max-w-lg bg-white/10" />
+
+        <p className="text-xs text-blue-200">
+          Universitas Negeri Surabaya
+        </p>
+
+        <p className="mt-2 text-[11px] text-slate-400">
+          © 2026 Ritmelika · Big Data & Machine Learning Project
+        </p>
+
+      </footer>
+
     </div>
   )
 }
