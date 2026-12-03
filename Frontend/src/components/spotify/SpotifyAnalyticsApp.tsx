@@ -79,6 +79,7 @@ type PageKey =
   | 'recommendationHistory'
   | 'searchHistory'
   | 'userActivity'
+  | 'about'
 
 type ClusterSampleResponse = {
   cluster: number
@@ -101,6 +102,7 @@ const USER_NAVIGATION = [
   { key: 'recommendationHistory' as const, label: 'Riwayat Rekomendasi', icon: History },
   { key: 'searchHistory' as const, label: 'Riwayat Pencarian', icon: Search },
   { key: 'userActivity' as const, label: 'Aktivitas Pengguna', icon: Activity },
+  { key: 'about' as const, label: 'Tentang Kami', icon: Users },
 ]
 
 const PAGE_META: Record<PageKey, { eyebrow: string; title: string; description: string }> = {
@@ -153,6 +155,12 @@ const PAGE_META: Record<PageKey, { eyebrow: string; title: string; description: 
     eyebrow: 'User workspace',
     title: 'Aktivitas Pengguna',
     description: 'Ringkasan aktivitas pengguna selama menggunakan aplikasi.',
+  },
+  about: {
+    eyebrow: 'Ritmelika',
+    title: 'Tentang Kami',
+    description:
+      'Ritmelika membantu pengguna menemukan lagu serupa berdasarkan fitur audio. K-Means mengelompokkan lagu, sedangkan cosine similarity mengukur kemiripan antarlagu.',
   },
 }
 
@@ -1545,6 +1553,47 @@ function EvaluationPage({
   )
 }
 
+function AboutPage() {
+  const developers = [
+    { name: 'Dinda Dwi Febiani', initials: 'DDF' },
+    { name: 'Dewi Berliana', initials: 'DB' },
+    { name: 'Desta Berlianda Faathir', initials: 'DBF' },
+  ]
+
+  return (
+    <div className="grid gap-6">
+      <Card className="p-5 sm:p-6">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
+          Tentang Ritmelika
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600">
+          {PAGE_META.about.description}
+        </p>
+      </Card>
+
+      <Card>
+        <CardHeader title="Tim Pengembang" />
+        <ul className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
+          {developers.map(({ name, initials }) => (
+            <li
+              className="flex items-center gap-3 rounded-lg border border-zinc-200 p-4"
+              key={name}
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8F0FF] text-xs font-bold text-[#344FA1]"
+              >
+                {initials}
+              </span>
+              <span className="text-sm font-semibold text-zinc-900">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  )
+}
+
 function Sidebar({
   activePage,
   mobileOpen,
@@ -1818,7 +1867,9 @@ export default function SpotifyAnalyticsApp({
           className="mx-auto min-h-[calc(100dvh-4rem)] max-w-[1680px] px-4 py-6 sm:px-6 sm:py-8 xl:px-8"
           ref={contentRef}
         >
-          {!overview && !error ? (
+          {activePage === 'about' ? (
+            <AboutPage />
+          ) : !overview && !error ? (
             <LoadingState />
           ) : error && !overview ? (
             <ErrorState message={error} retry={loadOverview} />
